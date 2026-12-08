@@ -88,6 +88,20 @@ public class Main {
 
                         System.out.println("Ingredientes encrotados: " + ingredientes.size());
 
+                        if(ingredientes.isEmpty()){
+                            System.out.println("Todavia no hemos registrado ningun ingrediente");
+                        }
+
+                        for(Ingrediente ingrediente : ingredientes){
+                            String texto = ingrediente.getID() +" "+ingrediente.getNombre();
+
+                            if (ingrediente.getesVegetariano()) {
+                                texto += "(V)";
+                                
+                            }
+                            System.out.println(texto);
+
+                        }
                     }
                     break;
                 case 'b':
