@@ -111,7 +111,7 @@ public class Main {
                     System.out.println("Dime el nombre del ingrediente");
                     String nom = sc.nextLine().trim();
 
-                    boolean termina = false;
+                    boolean termina = true;
                     boolean respu = false;
 
                     while (termina) {
@@ -120,10 +120,10 @@ public class Main {
 
                             if (vege.equals("S")) {
                                 respu = true;
-                                termina = true;
-                            }if (vege.equals("N")) {
+                                termina = false;
+                            }else if (vege.equals("N")) {
                                 respu = false;
-                                termina = true;
+                                termina = false;
                             }else{
                                 System.out.println("Has introducido algo erroneo");
                             }
