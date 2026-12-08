@@ -32,6 +32,9 @@ public class Ingrediente {
         this.nombre=nombre;
         this.esVegetariano=esVegetariano;
     }
+    public int getID(){
+        return id;
+    }
     public String getNombre(){
         return nombre;
     }
