@@ -214,7 +214,7 @@ public class Main {
                         Plato pla = new Plato(nom, desc, precio, respu);
 
                         List<Ingrediente> inger = em
-                                .createQuery("SELECT i FROM Ingedientes i ORDER BY i.id", Ingrediente.class)
+                                .createQuery("SELECT i FROM Ingrediente i ORDER BY i.id", Ingrediente.class)
                                 .getResultList();
 
                         if (inger.isEmpty()) {
@@ -240,7 +240,7 @@ public class Main {
                                 Ingrediente ingred = em.find(Ingrediente.class, id);
 
                                 if(ingred==null){
-                                    System.out.println("No existe el ingrediento con el id: "+ id);
+                                    throw new IllegalArgumentException("No existe el ingrediento con el id: "+ id);
                                 }
                                 pla.agregarIngrediente(ingred);
                             }
