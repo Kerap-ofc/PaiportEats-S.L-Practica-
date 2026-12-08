@@ -1,39 +1,69 @@
 package PaiportaEats_S_L_;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-
 import jakarta.persistence.*;
 
 @Entity
 @Table
 public class Cliente {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(name = "Nombre", unique = true, nullable = false)
+
+    @Column(nullable = false)
     private String nombre;
-    @Column(name = "EsVegetariano",nullable = false)
-    private Boolean esVegetariano;
 
-    public Cliente(){
+    @Column(nullable = false, unique = true)
+    private String email;
 
+    @Column(nullable = false)
+    private String telefono;
+
+    @Column(nullable = false)
+    private String direccion;
+
+    public Cliente() {
     }
-    public Cliente(String nombre, Boolean esVegetariano){
-        this.nombre=nombre;
-        this.esVegetariano=esVegetariano;
+
+    public Cliente(String nombre, String email, String telefono, String direccion) {
+        this.nombre = nombre;
+        this.email = email;
+        this.telefono = telefono;
+        this.direccion = direccion;
     }
-    public String getNombre(){
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNombre() {
         return nombre;
     }
-    public Boolean getesVegetariano(){
-        return esVegetariano;
+
+    public String getEmail() {
+        return email;
     }
-    public void setNombre(String nombre){
-        this.nombre=nombre;
+
+    public String getTelefono() {
+        return telefono;
     }
-    public void setesVegetariano(Boolean esVegetariano){
-        this.esVegetariano=esVegetariano;
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 }
