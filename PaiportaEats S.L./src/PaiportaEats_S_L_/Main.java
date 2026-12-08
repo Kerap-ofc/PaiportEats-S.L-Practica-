@@ -269,10 +269,28 @@ public class Main {
                     sc.nextLine();
 
                     try (EntityManager em = emf.createEntityManager()) {
-                        
-                        
+                        EntityTransaction et = em.getTransaction();
+
+                        try{
+                            et.begin();
+                            Plato plat = em.find(Plato.class, id);
+                            if (plat == null) {
+                                throw new IllegalArgumentException("No se ha encontrado el id: " + id);
+                            }
+
+                            plat.setPrecio(prec);
+                            et.commit();
+
+                            System.out.println("Precio actualizado para el plato: "+id+ " ahora vale "+ prec);
+                        }catch(RuntimeException e){
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Error al cambiar el plato: " + e.getMessage());
+                        }
+
                     } catch (Exception e) {
-                        // TODO: handle exception
+                        System.out.println(e.getMessage()+ e.getCause());
                     }
 
                     break;
