@@ -227,24 +227,24 @@ public class Main {
                         }
 
                         System.out.println("Escribe el Id de los ingredientes ");
-                        String [] idtexto = sc.nextLine().split(",", -1);
+                        String[] idtexto = sc.nextLine().split(",", -1);
 
                         EntityTransaction et = em.getTransaction();
 
                         try {
                             et.begin();
 
-                            for(String texto: idtexto){
+                            for (String texto : idtexto) {
                                 int id = Integer.parseInt(texto.trim());
 
                                 Ingrediente ingred = em.find(Ingrediente.class, id);
 
-                                if(ingred==null){
-                                    throw new IllegalArgumentException("No existe el ingrediento con el id: "+ id);
+                                if (ingred == null) {
+                                    throw new IllegalArgumentException("No existe el ingrediento con el id: " + id);
                                 }
                                 pla.agregarIngrediente(ingred);
                             }
-                            
+
                             em.persist(pla);
                             et.commit();
                             System.out.println("Se ha añadido el Plato de forma correcta");
@@ -259,7 +259,6 @@ public class Main {
                     break;
                 case 'e':
 
-
                     System.out.println("Dame el Id del plato que quieras cambiar: ");
                     int id = sc.nextInt();
                     sc.nextLine();
@@ -271,7 +270,7 @@ public class Main {
                     try (EntityManager em = emf.createEntityManager()) {
                         EntityTransaction et = em.getTransaction();
 
-                        try{
+                        try {
                             et.begin();
                             Plato plat = em.find(Plato.class, id);
                             if (plat == null) {
@@ -281,8 +280,8 @@ public class Main {
                             plat.setPrecio(prec);
                             et.commit();
 
-                            System.out.println("Precio actualizado para el plato: "+id+ " ahora vale "+ prec);
-                        }catch(RuntimeException e){
+                            System.out.println("Precio actualizado para el plato: " + id + " ahora vale " + prec);
+                        } catch (RuntimeException e) {
                             if (et.isActive()) {
                                 et.rollback();
                             }
@@ -290,11 +289,72 @@ public class Main {
                         }
 
                     } catch (Exception e) {
-                        System.out.println(e.getMessage()+ e.getCause());
+                        System.out.println(e.getMessage() + e.getCause());
                     }
 
                     break;
                 case 'f':
+                        System.out.println("Dame el Id del plato que quieras cambiar: ");
+                        int id_plat = sc.nextInt();
+                        sc.nextLine();
+
+                    try (EntityManager em = emf.createEntityManager()) {
+                        EntityTransaction et = em.getTransaction();
+
+                        try {
+                            et.begin();
+                            Plato plat = em.find(Plato.class, id_plat);
+                            
+
+                            if (plat==null) {
+                                throw new IllegalArgumentException("No se ha encontrado el id: " + id_plat);
+                            }
+                            
+                            boolean dipo = plat.getDisponible();
+                            
+                            if (dipo) {             
+                                Boolean sip = true;
+                                while (sip) {
+                                    System.out.println("¿Quieres desactivar el plato? (S/N)");
+                                    String mama = sc.nextLine().trim().toUpperCase();
+
+                                    if (mama.equals("S")) {
+                                        plat.setDisponible(false);
+                                        sip = false;
+                                    }else if (mama.equals("N")) {
+                                        System.out.println("Vale no camiamos nada");
+                                        sip = false;
+                                    }else{
+                                        System.out.println("Has dado una respuesta incorrecta");
+                                    }
+
+                                }
+                            }else{
+                                System.out.println("¿Quieres activar el plato?");
+                                Boolean sip = true;
+                                while (sip) {
+                                    System.out.println("¿Quieres activar el plato? (S/N)");
+                                    String mama = sc.nextLine().trim().toUpperCase();
+
+                                    if (mama.equals("S")) {
+                                        plat.setDisponible(true);
+                                        sip = false;
+                                    }else if (mama.equals("N")) {
+                                        System.out.println("Vale no camiamos nada");
+                                        sip = false;
+                                    }else{
+                                        System.out.println("Has dado una respuesta incorrecta");
+                                    }
+
+                                }
+                            }
+                            et.commit();
+                        } catch (Exception e) {
+                           System.out.println(e.getCause());
+                        }
+                    } catch (Exception e) {
+                        System.out.println(e.getCause() + e.getMessage());
+                    }
                     break;
                 case 'g':
                     break;
