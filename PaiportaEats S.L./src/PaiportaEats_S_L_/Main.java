@@ -212,19 +212,48 @@ public class Main {
                         }
 
                         Plato pla = new Plato(nom, desc, precio, respu);
+
+                        List<Ingrediente> inger = em
+                                .createQuery("SELECT i FROM Ingedientes i ORDER BY i.id", Ingrediente.class)
+                                .getResultList();
+
+                        if (inger.isEmpty()) {
+                            System.out.println("Deberias primero registrar un igrediente no?");
+                            break;
+                        }
+
+                        for (Ingrediente ingres : inger) {
+                            System.out.println(ingres.getID() + " - " + ingres.getNombre());
+                        }
+
+                        System.out.println("Escribe el Id de los ingredientes ");
+                        String [] idtexto = sc.nextLine().split(",", -1);
+
                         EntityTransaction et = em.getTransaction();
 
                         try {
                             et.begin();
+
+                            for(String texto: idtexto){
+                                int id = Integer.parseInt(texto.trim());
+
+                                Ingrediente ingred = em.find(Ingrediente.class, id);
+
+                                if(ingred==null){
+                                    System.out.println("No existe el ingrediento con el id: "+ id);
+                                }
+                                pla.agregarIngrediente(ingred);
+                            }
+                            
                             em.persist(pla);
                             et.commit();
-                            System.out.println("Se ha añadido el ingrediente de forma correcta");
+                            System.out.println("Se ha añadido el Plato de forma correcta");
                         } catch (Exception e) {
                             if (et.isActive()) {
                                 et.rollback();
                             }
                             System.out.println(
-                                    "A ocurrido un error al añadir el ingrediente" + e.getCause() + e.getMessage());
+                                    "A ocurrido un error al añadir el plato" + e.getCause() + e.getMessage());
                         }
 
                     }
