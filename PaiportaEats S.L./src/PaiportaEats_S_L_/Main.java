@@ -177,6 +177,7 @@ public class Main {
                             
                         }else if(sino.equals("N")){
                             System.out.println("Vale no quieres poner una descripcion");
+                            desc = null;
                         }else{
                             System.out.println("Has puesto algo fuera de lugar");
                         }
@@ -203,15 +204,9 @@ public class Main {
                             }
                     }
 
-                    Plato pla = new Plato();
-
-                    if (!desc.isEmpty()) {
-                        pla = new Plato(nom, desc, precio, respu);
-                    }else{
-                        pla = new Plato(nom, precio, respu);
-                    }
-
+                    Plato pla = new Plato(nom, desc, precio, respu);
                     EntityTransaction et = em.getTransaction();
+                    
                     try{
                        et.begin();
                        em.persist(pla);
