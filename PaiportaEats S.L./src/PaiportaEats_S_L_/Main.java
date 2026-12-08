@@ -2,8 +2,7 @@ package PaiportaEats_S_L_;
 
 import java.util.*;
 
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+import jakarta.persistence.*;
 
 public class Main {
 
@@ -84,6 +83,12 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch (accion) {
                 case 'a':
+                    try(EntityManager em = emf.createEntityManager()){
+                        List<Ingrediente> ingredientes = em.createQuery("SELECT i FROM Ingrediente i", Ingrediente.class).getResultList();
+
+                        System.out.println("Ingredientes encrotados: " + ingredientes.size());
+
+                    }
                     break;
                 case 'b':
                     break;
