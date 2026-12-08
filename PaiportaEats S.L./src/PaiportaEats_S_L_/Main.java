@@ -3,6 +3,7 @@ package PaiportaEats_S_L_;
 import java.util.*;
 
 import jakarta.persistence.*;
+import jakarta.transaction.Transaction;
 
 public class Main {
 
@@ -129,7 +130,19 @@ public class Main {
                            
                     }
                      Ingrediente meteingre = new Ingrediente(nom, respu);
-                    
+                     EntityTransaction et = em.getTransaction();
+
+                     try{
+                       et.begin();
+                       em.persist(meteingre);
+                       et.commit();
+                       System.out.println("Se ha añadido el ingrediente de forma correcta");
+                     }catch(Exception e ){
+                        if (et.isActive()) {
+                            et.rollback();
+                        }
+                        System.out.println("A ocurrido un error al añadir el ingrediente"+ e.getCause()+ e.getMessage());
+                     }
                     }
                     break;
                 case 'c':
