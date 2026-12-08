@@ -258,6 +258,23 @@ public class Main {
                     }
                     break;
                 case 'e':
+
+
+                    System.out.println("Dame el Id del plato que quieras cambiar: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Dame el nuevo precio que le quieres poner al plato: (8,90)");
+                    BigDecimal prec = sc.nextBigDecimal();
+                    sc.nextLine();
+
+                    try (EntityManager em = emf.createEntityManager()) {
+                        
+                        
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                    }
+
                     break;
                 case 'f':
                     break;
