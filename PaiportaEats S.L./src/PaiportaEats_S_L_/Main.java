@@ -349,8 +349,12 @@ public class Main {
                                 }
                             }
                             et.commit();
+                            System.out.println("Se ha cambiado la disponibilidad del plato de forma correcta");
                         } catch (Exception e) {
-                           System.out.println(e.getCause());
+                          if (et.isActive()) {
+                            et.rollback();
+                            System.out.println("Error al cambiar el plato: " + e.getMessage());
+                          }
                         }
                     } catch (Exception e) {
                         System.out.println(e.getCause() + e.getMessage());
