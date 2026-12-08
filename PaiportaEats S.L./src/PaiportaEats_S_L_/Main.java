@@ -148,13 +148,13 @@ public class Main {
                     try(EntityManager em = emf.createEntityManager()){
                         List<Plato> platos = em.createQuery("SELECT p FROM Plato p", Plato.class).getResultList();
 
-                        System.out.println("Platos encrotados: " + platos.size());
+                        System.out.println("Platos encontados: " + platos.size());
 
                         for(Plato plat: platos){
                             String platico = plat.getId()+ " - " +plat.getNombre()+" - "+plat.getPrecio();
 
                             if (!plat.getDisponible()) {
-                                platico += " - NO DISPONIBLE";
+                                platico += " - NO DISPONIBLE -";
                             }
                             System.out.println(platico);
                         }
@@ -162,6 +162,69 @@ public class Main {
                     }
                     break;
                 case 'd':
+                    try(EntityManager em = emf.createEntityManager()){
+                        System.out.println("Dime el nombre del plato: ");
+                        String nom = sc.nextLine();
+
+                        String desc = "";
+
+                        System.out.println("Quieres añadir una descripcion");
+                        String sino = sc.nextLine().trim().toUpperCase();
+                        if (sino.equals("S")){
+                            System.out.println("Dime la descripcion del plato");
+                            desc = sc.nextLine();
+                            
+                        }else if(sino.equals("N")){
+                            System.out.println("Vale no quieres poner una descripcion");
+                        }else{
+                            System.out.println("Has puesto algo fuera de lugar");
+                        }
+                        
+                        System.out.println("Dime el precio ");
+                        Double precio = sc.nextDouble();
+                        sc.nextLine();
+
+                        boolean termina = true;
+                        boolean respu = false;
+
+                    while (termina) {
+                            System.out.println("Dime el plato esta disponible: (S/N)");
+                            String dispo = sc.nextLine().trim().toUpperCase();
+
+                            if (dispo.equals("S")) {
+                                respu = true;
+                                termina = false;
+                            }else if (dispo.equals("N")) {
+                                respu = false;
+                                termina = false;
+                            }else{
+                                System.out.println("Has introducido algo erroneo");
+                            }
+                    }
+
+                    Plato pla = new Plato();
+
+                    if (!desc.isEmpty()) {
+                        pla = new Plato(nom, desc, precio, respu);
+                    }else{
+                        pla = new Plato(nom, precio, respu);
+                    }
+
+                    EntityTransaction et = em.getTransaction();
+                    try{
+                       et.begin();
+                       em.persist(pla);
+                       et.commit();
+                       System.out.println("Se ha añadido el ingrediente de forma correcta");
+                     }catch(Exception e ){
+                        if (et.isActive()) {
+                            et.rollback();
+                        }
+                        System.out.println("A ocurrido un error al añadir el ingrediente"+ e.getCause()+ e.getMessage());
+                     }
+
+                    }
+
                     break;
                 case 'e':
                     break;
