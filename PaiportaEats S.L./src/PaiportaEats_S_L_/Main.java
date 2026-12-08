@@ -106,6 +106,31 @@ public class Main {
                     }
                     break;
                 case 'b':
+                    try(EntityManager em = emf.createEntityManager()){
+                    System.out.println("Dime el nombre del ingrediente");
+                    String nom = sc.nextLine().trim();
+
+                    boolean termina = false;
+                    boolean respu = false;
+
+                    while (termina) {
+                            System.out.println("Dime el ingrediente es vegetariano: (S/N)");
+                            String vege = sc.nextLine().trim().toUpperCase();
+
+                            if (vege.equals("S")) {
+                                respu = true;
+                                termina = true;
+                            }if (vege.equals("N")) {
+                                respu = false;
+                                termina = true;
+                            }else{
+                                System.out.println("Has introducido algo erroneo");
+                            }
+                           
+                    }
+                     Ingrediente meteingre = new Ingrediente(nom, respu);
+                    
+                    }
                     break;
                 case 'c':
                     break;
