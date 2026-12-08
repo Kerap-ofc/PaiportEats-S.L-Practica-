@@ -26,7 +26,7 @@ public class Main {
                     opcion = mainMenu();
                     switch (opcion) {
                         case 1:
-                            menuPlatos();
+                            menuPlatos(emf);
                             break;
                         case 2:
                             menuClientes();
@@ -67,7 +67,7 @@ public class Main {
         return opcion;
     }
 
-    public static void menuPlatos() {
+    public static void menuPlatos(EntityManagerFactory emf) {
         char accion;
         do {
             System.out.println("\t************************");
