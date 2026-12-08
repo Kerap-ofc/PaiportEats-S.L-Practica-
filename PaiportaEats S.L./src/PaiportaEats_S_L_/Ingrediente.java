@@ -1,5 +1,8 @@
 package PaiportaEats_S_L_;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -14,9 +17,17 @@ public class Ingrediente {
     @Column(name = "EsVegetariano",nullable = false)
     private Boolean esVegetariano;
 
+    @ManyToMany(mappedBy = "ingredientes")
+    private List<Plato> platos = new ArrayList<>();
+
     public Ingrediente(){
 
     }
+    
+    public List<Plato> getPlatos(){
+        return platos;
+    }
+
     public Ingrediente(String nombre, Boolean esVegetariano){
         this.nombre=nombre;
         this.esVegetariano=esVegetariano;

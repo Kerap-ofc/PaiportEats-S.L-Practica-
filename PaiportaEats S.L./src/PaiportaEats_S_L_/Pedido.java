@@ -1,6 +1,9 @@
 package PaiportaEats_S_L_;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -20,6 +23,13 @@ public class Pedido {
     @Column(nullable = false)
     private String direccionEntrega;
 
+    @ManyToOne 
+    @JoinColumn(name = "cliente_id", nullable = false )
+    private Cliente cliente;
+
+     @OneToMany(mappedBy = "pedido", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    private List<LineaPedido> lineas = new ArrayList<>();
+
     public Pedido() {
     }
 
@@ -27,9 +37,18 @@ public class Pedido {
         this.estado = estado;
         this.direccionEntrega = direccionEntrega;
     }
+    public void agregarLinea(LineaPedido linea){
+        lineas.add(linea);
+        linea.setPedido(this);
+    }
+
 
     public int getId() {
         return id;
+    }
+
+    public void setCliente(Cliente cliente){
+        this.cliente = cliente;
     }
 
     public LocalDate getFecha() {

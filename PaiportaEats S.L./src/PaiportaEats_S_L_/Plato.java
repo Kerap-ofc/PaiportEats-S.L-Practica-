@@ -1,6 +1,8 @@
 package PaiportaEats_S_L_;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.*;
 
@@ -18,6 +20,32 @@ public  class Plato {
     private BigDecimal precio;
     @Column(name = "Disponible", nullable = false)
     private Boolean disponible;
+
+    @OneToMany(mappedBy = "plato")
+    private List<LineaPedido> lineas = new ArrayList<>();
+
+    @ManyToMany 
+    @JoinTable (
+        name = "plato_ingrediente",
+        joinColumns = @JoinColumn(name = "plato_id"),
+        inverseJoinColumns = @JoinColumn (name = "ingrediente_id")
+    )
+    private List<Ingrediente> ingredientes = new ArrayList<>();
+
+    public void agregarLinea(LineaPedido linea){
+        lineas.add(linea);
+        linea.setPlato(this);
+    }
+    public void agregarIngrediente(Ingrediente ingrediente) {
+    if (ingredientes.contains(ingrediente)) {
+        return;
+    }
+
+    ingredientes.add(ingrediente);
+    ingrediente.getPlatos().add(this);
+}
+
+
 
     public Plato(){
 

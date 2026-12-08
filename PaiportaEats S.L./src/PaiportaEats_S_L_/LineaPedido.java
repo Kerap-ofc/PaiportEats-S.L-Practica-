@@ -17,12 +17,28 @@ public class LineaPedido {
     @Column(nullable = false)
     private BigDecimal precioUnitario;
 
+    @ManyToOne 
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private Pedido pedido;
+
+    @ManyToOne 
+    @JoinColumn(name = "plato_id", nullable = false)
+    private Plato plato;
+
     public LineaPedido() {
     }
 
     public LineaPedido(int cantidad, BigDecimal precioUnitario) {
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
+    }
+
+    public void setPedido(Pedido pedido){
+    this.pedido = pedido;
+    }
+
+    public void setPlato(Plato plato){
+        this.plato = plato;
     }
 
     public int getId() {

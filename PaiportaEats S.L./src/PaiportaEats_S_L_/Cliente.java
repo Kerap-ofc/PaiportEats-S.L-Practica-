@@ -1,6 +1,8 @@
 package PaiportaEats_S_L_;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table
@@ -22,6 +24,9 @@ public class Cliente {
     @Column(nullable = false)
     private String direccion;
 
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.REMOVE)
+    private List<Pedido> pedidos = new ArrayList<>();
+
     public Cliente() {
     }
 
@@ -32,6 +37,10 @@ public class Cliente {
         this.direccion = direccion;
     }
 
+    public  void agregarPedido(Pedido pedido){
+        pedidos.add(pedido);
+        pedido.setCliente(this);
+    }
     public int getId() {
         return id;
     }
