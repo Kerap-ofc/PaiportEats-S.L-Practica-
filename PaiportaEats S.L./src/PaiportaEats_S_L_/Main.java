@@ -97,7 +97,7 @@ public class Main {
                             String texto = ingrediente.getID() +" "+ingrediente.getNombre();
 
                             if (ingrediente.getesVegetariano()) {
-                                texto += "(V)";
+                                texto += " (V)";
                                 
                             }
                             System.out.println(texto);
