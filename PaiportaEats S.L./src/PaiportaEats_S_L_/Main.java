@@ -3,7 +3,6 @@ package PaiportaEats_S_L_;
 import java.util.*;
 
 import jakarta.persistence.*;
-import jakarta.transaction.Transaction;
 
 public class Main {
 
@@ -146,6 +145,21 @@ public class Main {
                     }
                     break;
                 case 'c':
+                    try(EntityManager em = emf.createEntityManager()){
+                        List<Plato> platos = em.createQuery("SELECT p FROM Plato p", Plato.class).getResultList();
+
+                        System.out.println("Platos encrotados: " + platos.size());
+
+                        for(Plato plat: platos){
+                            String platico = plat.getId()+ " - " +plat.getNombre()+" - "+plat.getPrecio();
+
+                            if (!plat.getDisponible()) {
+                                platico += " - NO DISPONIBLE";
+                            }
+                            System.out.println(platico);
+                        }
+                        System.out.println(" ");
+                    }
                     break;
                 case 'd':
                     break;
