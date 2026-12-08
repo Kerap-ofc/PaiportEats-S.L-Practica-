@@ -102,6 +102,7 @@ public class Main {
                             System.out.println(texto);
 
                         }
+                        System.out.println("");
                     }
                     break;
                 case 'b':
