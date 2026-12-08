@@ -1,6 +1,7 @@
 package PaiportaEats_S_L_;
 
 import java.util.*;
+import java.math.*;
 
 import jakarta.persistence.*;
 
@@ -181,7 +182,7 @@ public class Main {
                         }
                         
                         System.out.println("Dime el precio ");
-                        Double precio = sc.nextDouble();
+                        BigDecimal precio = sc.nextBigDecimal();
                         sc.nextLine();
 
                         boolean termina = true;
