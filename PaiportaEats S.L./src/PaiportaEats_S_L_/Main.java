@@ -294,9 +294,9 @@ public class Main {
 
                     break;
                 case 'f':
-                        System.out.println("Dame el Id del plato que quieras cambiar: ");
-                        int id_plat = sc.nextInt();
-                        sc.nextLine();
+                    System.out.println("Dame el Id del plato que quieras cambiar: ");
+                    int id_plat = sc.nextInt();
+                    sc.nextLine();
 
                     try (EntityManager em = emf.createEntityManager()) {
                         EntityTransaction et = em.getTransaction();
@@ -304,15 +304,14 @@ public class Main {
                         try {
                             et.begin();
                             Plato plat = em.find(Plato.class, id_plat);
-                            
 
-                            if (plat==null) {
+                            if (plat == null) {
                                 throw new IllegalArgumentException("No se ha encontrado el id: " + id_plat);
                             }
-                            
+
                             boolean dipo = plat.getDisponible();
-                            
-                            if (dipo) {             
+
+                            if (dipo) {
                                 Boolean sip = true;
                                 while (sip) {
                                     System.out.println("¿Quieres desactivar el plato? (S/N)");
@@ -321,15 +320,15 @@ public class Main {
                                     if (mama.equals("S")) {
                                         plat.setDisponible(false);
                                         sip = false;
-                                    }else if (mama.equals("N")) {
+                                    } else if (mama.equals("N")) {
                                         System.out.println("Vale no camiamos nada");
                                         sip = false;
-                                    }else{
+                                    } else {
                                         System.out.println("Has dado una respuesta incorrecta");
                                     }
 
                                 }
-                            }else{
+                            } else {
                                 System.out.println("¿Quieres activar el plato?");
                                 Boolean sip = true;
                                 while (sip) {
@@ -339,22 +338,24 @@ public class Main {
                                     if (mama.equals("S")) {
                                         plat.setDisponible(true);
                                         sip = false;
-                                    }else if (mama.equals("N")) {
+                                    } else if (mama.equals("N")) {
                                         System.out.println("Vale no camiamos nada");
                                         sip = false;
-                                    }else{
+                                    } else {
                                         System.out.println("Has dado una respuesta incorrecta");
                                     }
 
                                 }
                             }
                             et.commit();
-                            System.out.println("Se ha cambiado la disponibilidad del plato de forma correcta");
+                            if (plat.getDisponible() != dipo) {
+                                System.out.println("Se ha cambiado la disponibilidad del plato.");
+                            }
                         } catch (Exception e) {
-                          if (et.isActive()) {
-                            et.rollback();
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
                             System.out.println("Error al cambiar el plato: " + e.getMessage());
-                          }
                         }
                     } catch (Exception e) {
                         System.out.println(e.getCause() + e.getMessage());
