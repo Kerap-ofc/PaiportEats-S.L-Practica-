@@ -1,51 +1,59 @@
 package PaiportaEats_S_L_;
+
 import java.util.*;
 
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 public class Main {
-    
+
     static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) throws Exception {
-        
-        System.out.println("************************************************");
-        System.out.println("************ Welcome to PaiportEats ************");
-        System.out.println("************************************************");
-        System.out.println("************************************************");
-        System.out.println(" TU APLICACIÓN DE GESTIÓN DE COMIDA A DOMICILIO");
-        System.out.println("************************************************");
-        int opcion;
-        do{
-            try{
-                opcion = mainMenu();
-                switch(opcion){
-                    case 1:
-                        menuPlatos();
-                        break;
-                    case 2:
-                        menuClientes();
-                        break;
-                    case 3:
-                        menuPedidos();
-                        break;
-                    case 4:
-                        menuEstadisticas();
-                        break;
-                    case 0:
-                        System.out.println("¡HASTA PRONTO!");
-                        break;
-                    default:
-                        System.out.println("Lo siento, no te he entendido, introduce una opción válida");
-                        break;
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("PAIPORTEATS_PU")) {
+
+            System.out.println("Entidades reconocidas: " + emf.getMetamodel().getEntities().size());
+
+            System.out.println("************************************************");
+            System.out.println("************ Welcome to PaiportEats ************");
+            System.out.println("************************************************");
+            System.out.println("************************************************");
+            System.out.println(" TU APLICACIÓN DE GESTIÓN DE COMIDA A DOMICILIO");
+            System.out.println("************************************************");
+            int opcion;
+            do {
+                try {
+                    opcion = mainMenu();
+                    switch (opcion) {
+                        case 1:
+                            menuPlatos();
+                            break;
+                        case 2:
+                            menuClientes();
+                            break;
+                        case 3:
+                            menuPedidos();
+                            break;
+                        case 4:
+                            menuEstadisticas();
+                            break;
+                        case 0:
+                            System.out.println("¡HASTA PRONTO!");
+                            break;
+                        default:
+                            System.out.println("Lo siento, no te he entendido, introduce una opción válida");
+                            break;
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Lo siento, no te he entendido, introduce una opción válida");
+                    sc.nextLine();
+                    opcion = -1;
                 }
-            } catch (InputMismatchException e){
-                System.out.println("Lo siento, no te he entendido, introduce una opción válida");
-                sc.nextLine();
-                opcion = -1;
-            }
-        } while(opcion != 0);
+            } while (opcion != 0);
+        }
     }
 
-    public static int mainMenu(){
+    public static int mainMenu() {
         System.out.println("    ************************");
         System.out.println("    **** MENU PRINCIPAL ****");
         System.out.println("    ************************");
@@ -59,9 +67,9 @@ public class Main {
         return opcion;
     }
 
-    public static void menuPlatos(){
+    public static void menuPlatos() {
         char accion;
-        do{
+        do {
             System.out.println("\t************************");
             System.out.println("\t**** MENU DE PLATOS ****");
             System.out.println("\t************************");
@@ -74,7 +82,7 @@ public class Main {
             System.out.println("\tg. Volver");
             String entry = sc.nextLine();
             accion = entry.equals("") ? 'z' : entry.charAt(0);
-            switch(accion){
+            switch (accion) {
                 case 'a':
                     break;
                 case 'b':
@@ -93,12 +101,12 @@ public class Main {
                     System.out.println("Por favor, selecciona una opción válida");
                     break;
             }
-        }while(accion != 'g');
+        } while (accion != 'g');
     }
 
-    public static void menuClientes(){
+    public static void menuClientes() {
         char accion;
-        do{
+        do {
             System.out.println("\t**************************");
             System.out.println("\t**** MENU DE CLIENTES ****");
             System.out.println("\t**************************");
@@ -109,7 +117,7 @@ public class Main {
             String entry = sc.nextLine();
             accion = entry.equals("") ? 'z' : entry.charAt(0);
 
-            switch(accion){
+            switch (accion) {
                 case 'a':
                     break;
                 case 'b':
@@ -122,12 +130,12 @@ public class Main {
                     System.out.println("Por favor, selecciona una opción válida");
                     break;
             }
-        }while(accion != 'd');
+        } while (accion != 'd');
     }
 
-    public static void menuPedidos(){
+    public static void menuPedidos() {
         char accion;
-        do{
+        do {
             System.out.println("\t*************************");
             System.out.println("\t**** MENU DE PEDIDOS ****");
             System.out.println("\t*************************");
@@ -139,7 +147,7 @@ public class Main {
             System.out.println("\tf. Volver");
             String entry = sc.nextLine();
             accion = entry.equals("") ? 'z' : entry.charAt(0);
-            switch(accion){
+            switch (accion) {
                 case 'a':
                     break;
                 case 'b':
@@ -156,12 +164,12 @@ public class Main {
                     System.out.println("Por favor, selecciona una opción válida");
                     break;
             }
-        }while(accion != 'f');
+        } while (accion != 'f');
     }
 
-    public static void menuEstadisticas(){
+    public static void menuEstadisticas() {
         char accion;
-        do{
+        do {
             System.out.println("\t******************************");
             System.out.println("\t**** MENU DE ESTADISTICAS ****");
             System.out.println("\t******************************");
@@ -170,7 +178,7 @@ public class Main {
             System.out.println("\tc. Volver");
             String entry = sc.nextLine();
             accion = entry.equals("") ? 'z' : entry.charAt(0);
-            switch(accion){
+            switch (accion) {
                 case 'a':
                     break;
                 case 'b':
@@ -183,6 +191,6 @@ public class Main {
                     System.out.println("Por favor, selecciona una opción válida");
                     break;
             }
-        }while(accion != 'c');
+        } while (accion != 'c');
     }
 }

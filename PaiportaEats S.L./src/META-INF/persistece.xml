@@ -12,7 +12,10 @@
 
         <properties>
             <property name="jakarta.persistence.jdbc.url"
-                value="jdbc:mysql://192.168.1.163:3306/paiporteats" />
+                value="jdbc:mysql://192.168.1.163:3306/paiportaeats" />
+            <property name="jakarta.persistence.jdbc.user" value="paiporteats_app" />
+            <property name="jakarta.persistence.jdbc.password" value="" />
+            <property name="hibernate.hbm2ddl.auto" value="update" />
         </properties>
     </persistence-unit>
 
