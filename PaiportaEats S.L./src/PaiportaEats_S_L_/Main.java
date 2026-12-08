@@ -329,7 +329,6 @@ public class Main {
 
                                 }
                             } else {
-                                System.out.println("¿Quieres activar el plato?");
                                 Boolean sip = true;
                                 while (sip) {
                                     System.out.println("¿Quieres activar el plato? (S/N)");
