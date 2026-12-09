@@ -696,25 +696,23 @@ public class Main {
                                 Pedido.class).setParameter("estado", "Entregado").getResultList();
 
                         if (no_entre.isEmpty()) {
-                            System.out.println("Ahora mismo todos los pedidos estan entregados");
+                            System.out.println("Ahora mismo no hay pedidos");
                             break;
                         }
                         for (Pedido ped : no_entre) {
                             System.out.println(ped.getId() + " - " + ped.getEstado());
                         }
                         try {
-                            System.out.println("Dime que pedido quieres entregar: ");
+                            System.out.println("Dime que pedido quieres eliminar: ");
                             int id_pedi = Integer.parseInt(sc.nextLine().trim());
                             et.begin();
                             Pedido pedido = em.find(Pedido.class, id_pedi);
                             if (pedido == null) {
                                 throw new IllegalArgumentException("No se ha encontrado el id: " + id_pedi);
                             }
-                            if ("Entregado".equals(pedido.getEstado())) {
-                                throw new IllegalArgumentException("Este pedido ya esta entregado");
-                            }
                             em.remove(pedido);
                             et.commit();
+                            System.out.println("Pedido " + id_pedi + " cancelado.");
                         } catch (Exception e) {
                             if (et.isActive()) {
                                 et.rollback();
