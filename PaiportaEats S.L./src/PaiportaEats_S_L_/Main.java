@@ -767,7 +767,7 @@ public class Main {
 
                         Cliente cli = em.find(Cliente.class, iscliente);
                         if (cli == null) {
-                            System.out.println("No existe un cliente con el id: " + cli);
+                            System.out.println("No existe un cliente con el ID " + iscliente);
                             break;
                         }
 
@@ -793,6 +793,35 @@ public class Main {
                     }
                     break;
                 case 'b':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        List<Object[]> ventas = em.createQuery("SELECT p, sum(l.cantidad)" +
+                                "FROM LineaPedido l JOIN l.plato p " +
+                                "GROUP BY p " +
+                                "ORDER BY SUM(l.cantidad) DESC, p.id ASC",
+                                Object[].class).getResultList();
+
+                        if (ventas.isEmpty()) {
+                            System.out.println("Todavia no se ha vendida ningun plato. ");
+                            break;
+                        }
+                        long maximo = (long) ventas.get(0)[1];
+
+                        for (Object[] fila : ventas) {
+                            Plato plato = (Plato) fila[0];
+                            long unidades = (long) fila[1];
+
+                            if (unidades < maximo) {
+                                break;
+                            }
+                            String nombre = plato.getNombre();
+                            if (plato.esVegetariano()) {
+                                nombre += "(V)";
+                            }
+                            System.out.println(nombre + " - "+ unidades+ " unidades vendidas");
+                        }
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage() + e.getCause());
+                    }
                     break;
                 case 'c':
                     break;
