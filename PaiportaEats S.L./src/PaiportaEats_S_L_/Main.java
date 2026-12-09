@@ -417,15 +417,15 @@ public class Main {
 
                     break;
                 case 'c':
+                    System.out.println("Dime el id del cliente que quieres borrar");
                         try (EntityManager em = emf.createEntityManager()) {
-                            
+                              int id_cliente = Integer.parseInt(sc.nextLine().trim());
                             EntityTransaction et = em.getTransaction();
 
+                            try {
+                          
                             et.begin();
-                            System.out.println("Dime el id del cliente que quieres borrar");
-                            String id_cliente = sc.nextLine();
-
-
+                            
                             Cliente clien = em.find(Cliente.class, id_cliente);
                             if (clien == null) {
                                 throw new IllegalArgumentException("No existe el cliente con el id: "+ id_cliente);
@@ -433,10 +433,16 @@ public class Main {
 
                             em.remove(clien);
                             et.commit();
+                            System.out.println("Cliente eliminado con exito");
+                              } catch (Exception e) {
+                                if (et.isActive()) {
+                                    et.rollback();
+                                }
+                                System.out.println("Error al borrar el usuario con el id: " + id_cliente);
+                            }
                         } catch (Exception e) {
                             System.out.println(e.getMessage()+ e.getCause());
                         }
-
                     break;
                 case 'd':
                     break;
