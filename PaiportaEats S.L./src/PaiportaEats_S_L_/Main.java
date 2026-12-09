@@ -673,8 +673,8 @@ public class Main {
                         }
 
                         List<Object[]> lineas = em.createQuery(
-                                "SELECT l.plato.nombre, l.cantidad, l.preciounitario " +
-                                        "FROM LineaPedido l WHERE l.pedido.id =: pedido_id ORDER_BY l.id",
+                                "SELECT l.plato.nombre, l.cantidad, l.preciUnitario " +
+                                        "FROM LineaPedido l WHERE l.pedido.id = :pedido_id ORDER BY l.id",
                                 Object[].class)
                                 .setParameter("pedido_id", id_ped)
                                 .getResultList();
