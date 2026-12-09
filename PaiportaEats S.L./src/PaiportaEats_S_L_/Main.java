@@ -29,13 +29,13 @@ public class Main {
                             menuPlatos(emf);
                             break;
                         case 2:
-                            menuClientes();
+                            menuClientes(emf);
                             break;
                         case 3:
-                            menuPedidos();
+                            menuPedidos(emf);
                             break;
                         case 4:
-                            menuEstadisticas();
+                            menuEstadisticas(emf);
                             break;
                         case 0:
                             System.out.println("¡HASTA PRONTO!");
@@ -369,7 +369,7 @@ public class Main {
         } while (accion != 'g');
     }
 
-    public static void menuClientes() {
+    public static void menuClientes(EntityManagerFactory emf) {
         char accion;
         do {
             System.out.println("\t**************************");
@@ -384,10 +384,59 @@ public class Main {
 
             switch (accion) {
                 case 'a':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        System.out.println("Dime tu nombre: ");
+                        String nom = sc.nextLine();
+
+
+
+
+
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                    }
+
+
                     break;
                 case 'b':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        List<Cliente> clie = em
+                        .createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class).getResultList();
+                        
+                        if (clie.isEmpty()) {
+                            System.out.println("No se ha encontrado ningun cliente añadelo");
+                        }
+
+                        for(Cliente clien: clie){
+                            System.out.println(clien.getId() + " - " + clien.getNombre() +" - "+ clien.getTelefono());
+                        }
+                        System.out.println(" ");
+                    } catch (Exception e) {
+                      System.out.println(e.getMessage()+ e.getCause());
+                    }
+
                     break;
                 case 'c':
+                        try (EntityManager em = emf.createEntityManager()) {
+                            
+                            EntityTransaction et = em.getTransaction();
+
+                            et.begin();
+                            System.out.println("Dime el id del cliente que quieres borrar");
+                            String id_cliente = sc.nextLine();
+
+
+                            Cliente clien = em.find(Cliente.class, id_cliente);
+                            if (clien == null) {
+                                throw new IllegalArgumentException("No existe el cliente con el id: "+ id_cliente);
+                            }
+
+                            em.remove(clien);
+                            et.commit();
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage()+ e.getCause());
+                        }
+
                     break;
                 case 'd':
                     break;
@@ -398,7 +447,7 @@ public class Main {
         } while (accion != 'd');
     }
 
-    public static void menuPedidos() {
+    public static void menuPedidos(EntityManagerFactory emf) {
         char accion;
         do {
             System.out.println("\t*************************");
@@ -414,6 +463,8 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch (accion) {
                 case 'a':
+
+
                     break;
                 case 'b':
                     break;
@@ -432,7 +483,7 @@ public class Main {
         } while (accion != 'f');
     }
 
-    public static void menuEstadisticas() {
+    public static void menuEstadisticas(EntityManagerFactory emf) {
         char accion;
         do {
             System.out.println("\t******************************");
