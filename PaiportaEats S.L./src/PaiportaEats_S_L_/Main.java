@@ -385,64 +385,99 @@ public class Main {
             switch (accion) {
                 case 'a':
                     try (EntityManager em = emf.createEntityManager()) {
-                        System.out.println("Dime tu nombre: ");
-                        String nom = sc.nextLine();
+                        boolean todos = true;
+                        String nom = "";
+                        String email = "";
+                        String telefono = "";
+                        String direccion = "";
 
+                        while (todos) {
 
+                            System.out.println("Dime tu nombre: ");
+                             nom = sc.nextLine();
 
+                            System.out.print("Email: ");
+                             email = sc.nextLine().trim();
 
+                            System.out.print("Teléfono: ");
+                             telefono = sc.nextLine().trim();
+
+                            System.out.print("Dirección: ");
+                             direccion = sc.nextLine().trim();
+
+                            if (nom.isEmpty() || email.isEmpty() || telefono.isEmpty() || direccion.isEmpty()) {
+                                System.out.println("Debes rellenar los cuatro campos");
+                            } else {
+                                todos = false;
+                            }
+                        }
+
+                        Cliente cliente = new Cliente(nom, email, telefono, direccion);
+                        EntityTransaction et = em.getTransaction();
+                        try{
+                           
+
+                           et.begin();
+                            em.persist(cliente);
+                           et.commit();
+                           System.out.println("El cliente se ha añadido con exito");
+                        } catch (Exception e) {
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Erro al añadir un usuario");
+                        }
 
                     } catch (Exception e) {
-                        // TODO: handle exception
+                        System.out.println(e.getMessage()+ e.getCause());
                     }
-
 
                     break;
                 case 'b':
                     try (EntityManager em = emf.createEntityManager()) {
                         List<Cliente> clie = em
-                        .createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class).getResultList();
-                        
+                                .createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class).getResultList();
+
                         if (clie.isEmpty()) {
                             System.out.println("No se ha encontrado ningun cliente añadelo");
                         }
 
-                        for(Cliente clien: clie){
-                            System.out.println(clien.getId() + " - " + clien.getNombre() +" - "+ clien.getTelefono());
+                        for (Cliente clien : clie) {
+                            System.out.println(clien.getId() + " - " + clien.getNombre() + " - " + clien.getTelefono());
                         }
                         System.out.println(" ");
                     } catch (Exception e) {
-                      System.out.println(e.getMessage()+ e.getCause());
+                        System.out.println(e.getMessage() + e.getCause());
                     }
 
                     break;
                 case 'c':
                     System.out.println("Dime el id del cliente que quieres borrar");
-                        try (EntityManager em = emf.createEntityManager()) {
-                              int id_cliente = Integer.parseInt(sc.nextLine().trim());
-                            EntityTransaction et = em.getTransaction();
+                    try (EntityManager em = emf.createEntityManager()) {
+                        int id_cliente = Integer.parseInt(sc.nextLine().trim());
+                        EntityTransaction et = em.getTransaction();
 
-                            try {
-                          
+                        try {
+
                             et.begin();
-                            
+
                             Cliente clien = em.find(Cliente.class, id_cliente);
                             if (clien == null) {
-                                throw new IllegalArgumentException("No existe el cliente con el id: "+ id_cliente);
+                                throw new IllegalArgumentException("No existe el cliente con el id: " + id_cliente);
                             }
 
                             em.remove(clien);
                             et.commit();
                             System.out.println("Cliente eliminado con exito");
-                              } catch (Exception e) {
-                                if (et.isActive()) {
-                                    et.rollback();
-                                }
-                                System.out.println("Error al borrar el usuario con el id: " + id_cliente);
-                            }
                         } catch (Exception e) {
-                            System.out.println(e.getMessage()+ e.getCause());
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Error al borrar el usuario con el id: " + id_cliente);
                         }
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage() + e.getCause());
+                    }
                     break;
                 case 'd':
                     break;
@@ -469,7 +504,6 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch (accion) {
                 case 'a':
-
 
                     break;
                 case 'b':
