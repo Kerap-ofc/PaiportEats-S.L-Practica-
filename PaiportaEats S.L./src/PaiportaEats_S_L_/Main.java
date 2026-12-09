@@ -534,6 +534,28 @@ public class Main {
                             System.out.println(text);
                         }
 
+                        System.out.println("Introduce los platos en formato id-cantidad,: (7-1,3-2)");
+                        String[] pedi_plat = sc.nextLine().split(",", -1);
+
+                        for (String seleccion: pedi_plat){
+                            String[] partes = seleccion.trim().split("-",-1);
+
+                            if (partes.length != 2) {
+                                throw new IllegalArgumentException("Usa el formato id-cantidad en cada plato");
+                            }
+                            
+                            int id_plato = Integer.parseInt(partes[0].trim());
+                            int canti = Integer.parseInt(partes[1].trim());
+
+                            if (id_plato <= 0 || canti <= 0) {
+                                throw new IllegalArgumentException("El id y la cantidad tienen que ser mayor de 0");
+                            }
+                            System.out.println("Plato: " + id_plato+ ", unidades: "+canti);
+                        }
+
+                      
+
+
 
                     } catch (Exception e) {
                         System.out.println(e.getMessage() + e.getCause());
