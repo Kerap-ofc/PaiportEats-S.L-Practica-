@@ -575,7 +575,6 @@ public class Main {
                                 LineaPedido linea = new LineaPedido(canti, plato.getPrecio());
                                 pedido.agregarLinea(linea);
                                 plato.agregarLinea(linea);
-
                             }
                             em.persist(pedido);
                             et.commit();
