@@ -728,6 +728,7 @@ public class Main {
                     }
                     break;
                 case 'f':
+
                     break;
                 default:
                     System.out.println("Por favor, selecciona una opción válida");
@@ -749,12 +750,51 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch (accion) {
                 case 'a':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        List<Object[]> listica = em
+                                .createQuery("SELECT c.id, c.nombre FROM Cliente c ORDER BY c.id", Object[].class)
+                                .getResultList();
+
+                        if (listica.isEmpty()) {
+                            System.out.println("No hay clientes registrados");
+                            break;
+                        }
+                        for (Object[] fila : listica) {
+                            System.out.println(fila[0] + " - " + fila[1]);
+                        }
+                        System.out.println("Dime el id del cliente que quieres consultar: ");
+                        int iscliente = Integer.parseInt(sc.nextLine().trim());
+
+                        Cliente cli = em.find(Cliente.class, iscliente);
+                        if (cli == null) {
+                            System.out.println("No existe un cliente con el id: " + cli);
+                            break;
+                        }
+
+                        List<Object[]> pedidos = em.createQuery(
+                                "SELECT p.id, p.fecha FROM Pedido p " +
+                                        "WHERE p.cliente.id = :idCliente ORDER BY p.id",
+                                Object[].class).setParameter("idCliente", iscliente)
+                                .getResultList();
+
+                        if (pedidos.isEmpty()) {
+                            System.out.println(cli.getNombre() + " Todavia no ha hecho pedidos");
+                            break;
+                        }
+
+                        System.out.println("Pedidos de " + cli.getNombre() + " : ");
+                        for (Object[] fila : pedidos) {
+                            System.out.println(fila[0] + " - " + fila[1]);
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Introduce un ID numérico.");
+                    } catch (PersistenceException e) {
+                        System.out.println("Error al consultar los pedidos: " + e.getMessage());
+                    }
                     break;
                 case 'b':
                     break;
                 case 'c':
-                    break;
-                case 'd':
                     break;
                 default:
                     System.out.println("Por favor, selecciona una opción válida");
