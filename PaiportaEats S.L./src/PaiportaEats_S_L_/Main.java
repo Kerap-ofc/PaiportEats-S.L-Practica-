@@ -520,7 +520,7 @@ public class Main {
 
                         List<Plato> platos_dispo = em.createQuery("SELECT p FROM Plato p WHERE p.disponible = true ORDER BY p.id", Plato.class).getResultList();
 
-                        if (platos_dispo == null) {
+                        if (platos_dispo.isEmpty()) {
                             System.out.println("No hay ningun plato disponible");
                             break;
                         }
