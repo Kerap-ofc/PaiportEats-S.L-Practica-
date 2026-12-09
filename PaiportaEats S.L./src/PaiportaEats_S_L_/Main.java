@@ -687,6 +687,43 @@ public class Main {
                     }
                     break;
                 case 'e':
+                    
+                    try (EntityManager em = emf.createEntityManager()) {
+
+                        EntityTransaction et = em.getTransaction();
+                        List<Pedido> no_entre = em.createQuery(
+                                "SELECT p FROM Pedido p WHERE p.estado <> :estado ORDER BY p.id",
+                                Pedido.class).setParameter("estado", "Entregado").getResultList();
+
+                        if (no_entre.isEmpty()) {
+                            System.out.println("Ahora mismo todos los pedidos estan entregados");
+                            break;
+                        }
+                        for (Pedido ped : no_entre) {
+                            System.out.println(ped.getId() + " - " + ped.getEstado());
+                        }
+                        try {
+                            System.out.println("Dime que pedido quieres entregar: ");
+                            int id_pedi = Integer.parseInt(sc.nextLine().trim());
+                            et.begin();
+                            Pedido pedido = em.find(Pedido.class, id_pedi);
+                            if (pedido == null) {
+                                throw new IllegalArgumentException("No se ha encontrado el id: " + id_pedi);
+                            }
+                            if ("Entregado".equals(pedido.getEstado())) {
+                                throw new IllegalArgumentException("Este pedido ya esta entregado");
+                            }
+                            em.remove(pedido);
+                            et.commit();
+                        } catch (Exception e) {
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Error cambiando el estado del pedido");
+                        }
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage() + " " + e.getCause());
+                    }
                     break;
                 case 'f':
                     break;
