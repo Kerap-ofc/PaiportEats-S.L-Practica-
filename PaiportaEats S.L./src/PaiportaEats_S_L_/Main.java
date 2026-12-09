@@ -518,15 +518,19 @@ public class Main {
 
                         System.out.println("Pedido para " + cliente.getNombre());
 
-                        List<Plato> platos_dispo = em.createQuery("SELECT p FROM Plato p WHERE p.disponible = true ORDER BY p.id", Plato.class).getResultList();
+                        List<Plato> platos_dispo = em
+                                .createQuery("SELECT p FROM Plato p WHERE p.disponible = true ORDER BY p.id",
+                                        Plato.class)
+                                .getResultList();
 
                         if (platos_dispo.isEmpty()) {
                             System.out.println("No hay ningun plato disponible");
                             break;
                         }
 
-                        for(Plato plat: platos_dispo){
-                            String text = plat.getId()+" - "+plat.getNombre()+" - "+plat.getPrecio()+" - "+plat.getDisponible();
+                        for (Plato plat : platos_dispo) {
+                            String text = plat.getId() + " - " + plat.getNombre() + " - " + plat.getPrecio() + " - "
+                                    + plat.getDisponible();
 
                             if (plat.esVegetariano()) {
                                 text += "(V)";
@@ -544,44 +548,46 @@ public class Main {
                         }
 
                         Pedido pedido = new Pedido("Pendiente", direccionentre);
-                        cliente.agregarPedido(pedido);
+                        EntityTransaction et = em.getTransaction();
+                        try {
+                            et.begin();
 
-                        for (String seleccion: pedi_plat){
-                            String[] partes = seleccion.trim().split("-",-1);
+                            cliente.agregarPedido(pedido);
 
-                            if (partes.length != 2) {
-                                throw new IllegalArgumentException("Usa el formato id-cantidad en cada plato");
+                            for (String seleccion : pedi_plat) {
+                                String[] partes = seleccion.trim().split("-", -1);
+
+                                if (partes.length != 2) {
+                                    throw new IllegalArgumentException("Usa el formato id-cantidad en cada plato");
+                                }
+
+                                int id_plato = Integer.parseInt(partes[0].trim());
+                                int canti = Integer.parseInt(partes[1].trim());
+
+                                if (id_plato <= 0 || canti <= 0) {
+                                    throw new IllegalArgumentException("El id y la cantidad tienen que ser mayor de 0");
+                                }
+                                System.out.println("Plato: " + id_plato + ", unidades: " + canti);
+
+                                Plato plato = em.find(Plato.class, id_plato);
+                                if (plato == null || !plato.getDisponible()) {
+                                    throw new IllegalArgumentException("Este plato o no existe o no esta disponible");
+                                }
+                                LineaPedido linea = new LineaPedido(canti, plato.getPrecio());
+                                pedido.agregarLinea(linea);
+                                plato.agregarLinea(linea);
+
                             }
-                            
-                            int id_plato = Integer.parseInt(partes[0].trim());
-                            int canti = Integer.parseInt(partes[1].trim());
-
-                            Plato plato = em.find(Plato.class, id_plato);
-                            if (plato == null || !plato.getDisponible()) {
-                                throw new IllegalArgumentException("Este plato o no existe o no esta disponible");
-                            }
-                            LineaPedido linea = new LineaPedido(canti, plato.getPrecio());
-                            pedido.agregarLinea(linea);
-                            plato.agregarLinea(linea);
-
-                            if (id_plato <= 0 || canti <= 0) {
-                                throw new IllegalArgumentException("El id y la cantidad tienen que ser mayor de 0");
-                            }
-                            System.out.println("Plato: " + id_plato+ ", unidades: "+canti);
-                            
-
-
+                            em.persist(pedido);
+                            et.commit();
+                            System.out.println("Se ha creado el pedido "+ pedido.getId()+ " se ha realizado correctamente");
+                        } catch (Exception e) {
+                            System.out.println(e.getCause());
                         }
-
-                      
-
-
 
                     } catch (Exception e) {
                         System.out.println(e.getMessage() + e.getCause());
                     }
-
-
 
                     break;
                 case 'b':
