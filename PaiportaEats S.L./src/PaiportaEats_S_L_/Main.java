@@ -526,7 +526,12 @@ public class Main {
                         }
 
                         for(Plato plat: platos_dispo){
-                            System.out.println(plat.getId()+" - "+plat.getNombre()+" - "+plat.getPrecio()+" - "+plat.getDisponible());
+                            String text = plat.getId()+" - "+plat.getNombre()+" - "+plat.getPrecio()+" - "+plat.getDisponible();
+
+                            if (plat.esVegetariano()) {
+                                text += "(V)";
+                            }
+                            System.out.println(text);
                         }
 
 

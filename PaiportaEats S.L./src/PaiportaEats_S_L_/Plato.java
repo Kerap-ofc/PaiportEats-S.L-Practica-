@@ -84,6 +84,15 @@ public  class Plato {
     public void setDisponible(boolean disponible){
         this.disponible=disponible;
     }
-
-
+    public boolean esVegetariano(){
+        if(ingredientes.isEmpty()){
+            return false;
+        }
+        for(Ingrediente ingre: ingredientes){
+            if (!ingre.getesVegetariano()) {
+                return false;
+            }
+        }
+    return true;
+}
 }
