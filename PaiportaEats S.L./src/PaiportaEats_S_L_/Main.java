@@ -4,6 +4,7 @@ import java.util.*;
 import java.math.*;
 
 import jakarta.persistence.*;
+import net.bytebuddy.implementation.bytecode.Throw;
 
 public class Main {
 
@@ -633,6 +634,9 @@ public class Main {
                             Pedido pedido = em.find(Pedido.class, id_pedi);
                             if (pedido == null) {
                                 throw new IllegalArgumentException("No se ha encontrado el id: " + id_pedi);
+                            }
+                            if ("Entregado".equals(pedido.getEstado())) {
+                                throw new IllegalArgumentException("Este pedido ya esta entregado");
                             }
                             pedido.setEstado("Entregado");
                             et.commit();
