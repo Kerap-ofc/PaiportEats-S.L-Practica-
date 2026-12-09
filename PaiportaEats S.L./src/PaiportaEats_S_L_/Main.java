@@ -795,7 +795,7 @@ public class Main {
                 case 'b':
                     try (EntityManager em = emf.createEntityManager()) {
                         List<Object[]> ventas = em.createQuery("SELECT p, sum(l.cantidad)" +
-                                "FROM LineaPedido l JOIN l.plato p " +
+                                " FROM LineaPedido l JOIN l.plato p " +
                                 "GROUP BY p " +
                                 "ORDER BY SUM(l.cantidad) DESC, p.id ASC",
                                 Object[].class).getResultList();
@@ -815,7 +815,7 @@ public class Main {
                             }
                             String nombre = plato.getNombre();
                             if (plato.esVegetariano()) {
-                                nombre += "(V)";
+                                nombre += " (V)";
                             }
                             System.out.println(nombre + " - "+ unidades+ " unidades vendidas");
                         }
