@@ -651,6 +651,27 @@ public class Main {
                     }
                     break;
                 case 'd':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        EntityTransaction et = em.getTransaction();
+                        List<Object[]> pedidos = em.createQuery(
+                                "SELECT p.id, p.cliente.nombre, p.fecha FROM Pedido p ORDER BY p.id",
+                                Object[].class).getResultList();
+
+                        if (pedidos.isEmpty()) {
+                            System.out.println("No hay ningun pedido");
+                        }
+                        for(Object[] pde: pedidos){
+                            System.out.println(pde[0]+" - "+pde[1]+" - "+pde[2]);
+                        }
+                        System.out.println("Dime el id del pedido que quieras ver los platos: ");
+                        int id_ped = Integer.parseInt(sc.nextLine().trim());
+
+                        et.begin();
+                        Pedido pedi = em.find(Pedido.class, id_ped);
+
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                    }
                     break;
                 case 'e':
                     break;
