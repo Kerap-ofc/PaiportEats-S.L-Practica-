@@ -394,16 +394,16 @@ public class Main {
                         while (todos) {
 
                             System.out.println("Dime tu nombre: ");
-                             nom = sc.nextLine().trim();
+                            nom = sc.nextLine().trim();
 
                             System.out.print("Email: ");
-                             email = sc.nextLine().trim();
+                            email = sc.nextLine().trim();
 
                             System.out.print("Teléfono: ");
-                             telefono = sc.nextLine().trim();
+                            telefono = sc.nextLine().trim();
 
                             System.out.print("Dirección: ");
-                             direccion = sc.nextLine().trim();
+                            direccion = sc.nextLine().trim();
 
                             if (nom.isEmpty() || email.isEmpty() || telefono.isEmpty() || direccion.isEmpty()) {
                                 System.out.println("Debes rellenar los cuatro campos");
@@ -414,22 +414,21 @@ public class Main {
 
                         Cliente cliente = new Cliente(nom, email, telefono, direccion);
                         EntityTransaction et = em.getTransaction();
-                        try{
-                           
+                        try {
 
-                           et.begin();
+                            et.begin();
                             em.persist(cliente);
-                           et.commit();
-                           System.out.println("El cliente se ha añadido con exito");
+                            et.commit();
+                            System.out.println("El cliente se ha añadido con exito");
                         } catch (Exception e) {
                             if (et.isActive()) {
                                 et.rollback();
                             }
-                            System.out.println("Erro al añadir un usuario"+ e.getCause());
+                            System.out.println("Erro al añadir un usuario" + e.getCause());
                         }
 
                     } catch (Exception e) {
-                        System.out.println(e.getMessage()+ e.getCause());
+                        System.out.println(e.getMessage() + e.getCause());
                     }
 
                     break;
@@ -504,6 +503,25 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch (accion) {
                 case 'a':
+                    System.out.println("Dame el email del usuario que ha pedido");
+                    String email = sc.nextLine().trim();
+
+                    try (EntityManager em = emf.createEntityManager()) {
+                        Cliente cliente = em
+                                .createQuery("SELECT c FROM Cliente c where c.email = :email", Cliente.class)
+                                .setParameter("email", email).getSingleResultOrNull();
+
+                        if (cliente == null) {
+                            System.out.println("No exite el usuario con este email");
+                            break;
+                        }
+
+                        System.out.println("Pedido para " + cliente.getNombre());
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage() + e.getCause());
+                    }
+
+                    
 
                     break;
                 case 'b':
