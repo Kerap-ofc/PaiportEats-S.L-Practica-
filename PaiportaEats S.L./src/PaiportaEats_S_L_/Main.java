@@ -592,6 +592,24 @@ public class Main {
 
                     break;
                 case 'b':
+                    try (EntityManager em = emf.createEntityManager()) {
+                        List<Object[]> pedidos = em.createQuery("SELECT p.id, p.estado, p.cliente.nombre FROM Pedido p ORDER BY p.id", Object[].class).getResultList();
+                        
+                        if (pedidos.isEmpty()) {
+                            System.out.println("Ahora mismo no hay ningun pedido");
+                        }
+                        try{
+                            for(Object[] pedi: pedidos){
+                                
+                            }
+                            
+                        } catch (Exception e) {
+                            // TODO: handle exception
+                        }
+
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                    }
                     break;
                 case 'c':
                     break;
