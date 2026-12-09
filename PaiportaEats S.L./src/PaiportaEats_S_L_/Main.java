@@ -721,7 +721,7 @@ public class Main {
                             if (et.isActive()) {
                                 et.rollback();
                             }
-                            System.out.println("Error cambiando el estado del pedido");
+                            System.out.println("System.out.println(\"Error al cancelar el pedido: " + e.getMessage());
                         }
                     } catch (Exception e) {
                         System.out.println(e.getMessage() + " " + e.getCause());
