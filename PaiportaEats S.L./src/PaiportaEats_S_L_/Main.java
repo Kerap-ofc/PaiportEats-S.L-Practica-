@@ -517,11 +517,24 @@ public class Main {
                         }
 
                         System.out.println("Pedido para " + cliente.getNombre());
+
+                        List<Plato> platos_dispo = em.createQuery("SELECT p FROM p WHERE p.disponible = :true ORDER BY p.id", Plato.class).getResultList();
+
+                        if (platos_dispo == null) {
+                            System.out.println("No hay ningun plato disponible");
+                            break;
+                        }
+
+                        for(Plato plat: platos_dispo){
+                            System.out.println(plat.getNombre()+" - "+plat.getPrecio()+" - "+plat.getDisponible());
+                        }
+
+
                     } catch (Exception e) {
                         System.out.println(e.getMessage() + e.getCause());
                     }
 
-                    
+
 
                     break;
                 case 'b':
