@@ -394,7 +394,7 @@ public class Main {
                         while (todos) {
 
                             System.out.println("Dime tu nombre: ");
-                             nom = sc.nextLine();
+                             nom = sc.nextLine().trim();
 
                             System.out.print("Email: ");
                              email = sc.nextLine().trim();
@@ -425,7 +425,7 @@ public class Main {
                             if (et.isActive()) {
                                 et.rollback();
                             }
-                            System.out.println("Erro al añadir un usuario");
+                            System.out.println("Erro al añadir un usuario"+ e.getCause());
                         }
 
                     } catch (Exception e) {
