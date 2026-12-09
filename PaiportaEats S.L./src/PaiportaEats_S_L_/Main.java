@@ -612,23 +612,24 @@ public class Main {
                     }
                     break;
                 case 'c':
-                    System.out.println("Dime que pedido quieres entregar: ");
-                    int id_pedi = Integer.parseInt(sc.nextLine().trim());
 
                     try (EntityManager em = emf.createEntityManager()) {
 
                         EntityTransaction et = em.getTransaction();
                         List<Pedido> no_entre = em.createQuery(
                                 "SELECT p FROM Pedido p WHERE p.estado <> :estado ORDER BY p.id",
-                                Pedido.class).setParameter("estadi", "Entregado").getResultList();
+                                Pedido.class).setParameter("estado", "Entregado").getResultList();
 
                         if (no_entre.isEmpty()) {
                             System.out.println("Ahora mismo todos los pedidos estan entregados");
+                            break;
                         }
-                        for(Pedido ped: no_entre){
-                            System.out.println(ped.getId()+" - "+ped.getEstado());
+                        for (Pedido ped : no_entre) {
+                            System.out.println(ped.getId() + " - " + ped.getEstado());
                         }
                         try {
+                            System.out.println("Dime que pedido quieres entregar: ");
+                            int id_pedi = Integer.parseInt(sc.nextLine().trim());
                             et.begin();
                             Pedido pedido = em.find(Pedido.class, id_pedi);
                             if (pedido == null) {
