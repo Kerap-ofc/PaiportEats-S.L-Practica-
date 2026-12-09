@@ -537,6 +537,15 @@ public class Main {
                         System.out.println("Introduce los platos en formato id-cantidad,: (7-1,3-2)");
                         String[] pedi_plat = sc.nextLine().split(",", -1);
 
+                        System.out.println("Dame la direccion de entrega (Enter para usar la del cliente) ");
+                        String direccionentre = sc.nextLine().trim();
+                        if (direccionentre.isEmpty()) {
+                            direccionentre = cliente.getDireccion();
+                        }
+
+                        Pedido pedido = new Pedido("Pendiente", direccionentre);
+                        cliente.agregarPedido(pedido);
+
                         for (String seleccion: pedi_plat){
                             String[] partes = seleccion.trim().split("-",-1);
 
@@ -547,10 +556,21 @@ public class Main {
                             int id_plato = Integer.parseInt(partes[0].trim());
                             int canti = Integer.parseInt(partes[1].trim());
 
+                            Plato plato = em.find(Plato.class, id_plato);
+                            if (plato == null || !plato.getDisponible()) {
+                                throw new IllegalArgumentException("Este plato o no existe o no esta disponible");
+                            }
+                            LineaPedido linea = new LineaPedido(canti, plato.getPrecio());
+                            pedido.agregarLinea(linea);
+                            plato.agregarLinea(linea);
+
                             if (id_plato <= 0 || canti <= 0) {
                                 throw new IllegalArgumentException("El id y la cantidad tienen que ser mayor de 0");
                             }
                             System.out.println("Plato: " + id_plato+ ", unidades: "+canti);
+                            
+
+
                         }
 
                       
