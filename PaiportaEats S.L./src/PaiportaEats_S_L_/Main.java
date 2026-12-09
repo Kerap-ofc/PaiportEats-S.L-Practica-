@@ -614,14 +614,13 @@ public class Main {
                 case 'c':
                     System.out.println("Dime que pedido quieres entregar: ");
                     int id_pedi = Integer.parseInt(sc.nextLine().trim());
-                    sc.nextLine();
 
                     try (EntityManager em = emf.createEntityManager()) {
 
                         EntityTransaction et = em.getTransaction();
                         List<Pedido> no_entre = em.createQuery(
-                                "SELECT p.id, p.estado FROM Pedido p WHERE p.estado = No_entregado ORDER BY p.id",
-                                Pedido.class).getResultList();
+                                "SELECT p FROM Pedido p WHERE p.estado <> :estado ORDER BY p.id",
+                                Pedido.class).setParameter("estadi", "Entregado").getResultList();
 
                         if (no_entre.isEmpty()) {
                             System.out.println("Ahora mismo todos los pedidos estan entregados");
