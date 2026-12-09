@@ -578,7 +578,8 @@ public class Main {
                             }
                             em.persist(pedido);
                             et.commit();
-                            System.out.println("Se ha creado el pedido "+ pedido.getId()+ " se ha realizado correctamente");
+                            System.out.println(
+                                    "Se ha creado el pedido " + pedido.getId() + " se ha realizado correctamente");
                         } catch (Exception e) {
                             if (et.isActive()) {
                                 et.rollback();
@@ -593,21 +594,55 @@ public class Main {
                     break;
                 case 'b':
                     try (EntityManager em = emf.createEntityManager()) {
-                        List<Object[]> pedidos = em.createQuery("SELECT p.id, p.estado, p.cliente.nombre FROM Pedido p ORDER BY p.id", Object[].class).getResultList();
-                        
+                        List<Object[]> pedidos = em
+                                .createQuery("SELECT p.id, p.estado, p.cliente.nombre FROM Pedido p ORDER BY p.id",
+                                        Object[].class)
+                                .getResultList();
+
                         if (pedidos.isEmpty()) {
                             System.out.println("Ahora mismo no hay ningun pedido");
                         }
 
-                            for(Object[] pedi: pedidos){
-                                System.out.println(pedi[0]+ " - "+ pedi[1]+" - "+pedi[2]);
-                            }
+                        for (Object[] pedi : pedidos) {
+                            System.out.println(pedi[0] + " - " + pedi[1] + " - " + pedi[2]);
+                        }
                     } catch (Exception e) {
-                        System.out.println(e.getMessage()+e.getMessage());
+                        System.out.println(e.getMessage() + e.getCause());
                     }
                     break;
                 case 'c':
-                    
+                    System.out.println("Dime que pedido quieres entregar: ");
+                    int id_pedi = sc.nextInt();
+                    sc.nextLine();
+
+                    try (EntityManager em = emf.createEntityManager()) {
+
+                        EntityTransaction et = em.getTransaction();
+                        List<Pedido> no_entre = em.createQuery(
+                                "SELECT p.id, p.estado FROM Pedido p WHERE p.estado = No_entregado ORDER BY p.id",
+                                Pedido.class).getResultList();
+
+                        if (no_entre.isEmpty()) {
+                            System.out.println("Ahora mismo todos los pedidos estan entregados");
+                        }
+                        try {
+                            et.begin();
+                            Pedido pedido = em.find(Pedido.class, id_pedi);
+                            if (pedido == null) {
+                                throw new IllegalArgumentException("No se ha encontrado el id: " + id_pedi);
+                            }
+                            pedido.setEstado("Entregado");
+                            et.commit();
+                        } catch (Exception e) {
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Error cambiando el estado del pedido");
+                        }
+
+                    } catch (Exception e) {
+                        System.out.println(e.getMessage() + " " + e.getCause());
+                    }
                     break;
                 case 'd':
                     break;
