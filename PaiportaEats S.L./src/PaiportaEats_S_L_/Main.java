@@ -612,7 +612,7 @@ public class Main {
                     break;
                 case 'c':
                     System.out.println("Dime que pedido quieres entregar: ");
-                    int id_pedi = sc.nextInt();
+                    int id_pedi = Integer.parseInt(sc.nextLine().trim());
                     sc.nextLine();
 
                     try (EntityManager em = emf.createEntityManager()) {
@@ -624,6 +624,9 @@ public class Main {
 
                         if (no_entre.isEmpty()) {
                             System.out.println("Ahora mismo todos los pedidos estan entregados");
+                        }
+                        for(Pedido ped: no_entre){
+                            System.out.println(ped.getId()+" - "+ped.getEstado());
                         }
                         try {
                             et.begin();
@@ -639,7 +642,6 @@ public class Main {
                             }
                             System.out.println("Error cambiando el estado del pedido");
                         }
-
                     } catch (Exception e) {
                         System.out.println(e.getMessage() + " " + e.getCause());
                     }
