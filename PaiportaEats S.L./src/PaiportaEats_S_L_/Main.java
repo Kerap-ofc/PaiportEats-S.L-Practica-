@@ -687,7 +687,7 @@ public class Main {
                     }
                     break;
                 case 'e':
-                    
+
                     try (EntityManager em = emf.createEntityManager()) {
 
                         EntityTransaction et = em.getTransaction();
@@ -696,7 +696,7 @@ public class Main {
                                 Pedido.class).setParameter("estado", "Entregado").getResultList();
 
                         if (no_entre.isEmpty()) {
-                            System.out.println("Ahora mismo no hay pedidos");
+                            System.out.println("No hay pedidos pendientes de entrega");
                             break;
                         }
                         for (Pedido ped : no_entre) {
@@ -709,6 +709,10 @@ public class Main {
                             Pedido pedido = em.find(Pedido.class, id_pedi);
                             if (pedido == null) {
                                 throw new IllegalArgumentException("No se ha encontrado el id: " + id_pedi);
+                            }
+                            if ("Entregado".equals(pedido.getEstado())) {
+                                throw new IllegalArgumentException(
+                                        "Ese pedido ya está entregado y no se puede cancelar.");
                             }
                             em.remove(pedido);
                             et.commit();
