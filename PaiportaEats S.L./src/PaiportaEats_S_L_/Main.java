@@ -598,20 +598,16 @@ public class Main {
                         if (pedidos.isEmpty()) {
                             System.out.println("Ahora mismo no hay ningun pedido");
                         }
-                        try{
-                            for(Object[] pedi: pedidos){
-                                
-                            }
-                            
-                        } catch (Exception e) {
-                            // TODO: handle exception
-                        }
 
+                            for(Object[] pedi: pedidos){
+                                System.out.println(pedi[0]+ " - "+ pedi[1]+" - "+pedi[2]);
+                            }
                     } catch (Exception e) {
-                        // TODO: handle exception
+                        System.out.println(e.getMessage()+e.getMessage());
                     }
                     break;
                 case 'c':
+                    
                     break;
                 case 'd':
                     break;
