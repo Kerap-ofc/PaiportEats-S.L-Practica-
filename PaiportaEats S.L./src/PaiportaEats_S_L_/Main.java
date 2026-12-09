@@ -582,7 +582,10 @@ public class Main {
                             et.commit();
                             System.out.println("Se ha creado el pedido "+ pedido.getId()+ " se ha realizado correctamente");
                         } catch (Exception e) {
-                            System.out.println(e.getCause());
+                            if (et.isActive()) {
+                                et.rollback();
+                            }
+                            System.out.println("Ha habido un error realizando el pedido");
                         }
 
                     } catch (Exception e) {
