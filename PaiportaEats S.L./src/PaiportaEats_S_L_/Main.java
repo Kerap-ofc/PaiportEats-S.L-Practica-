@@ -652,25 +652,38 @@ public class Main {
                     break;
                 case 'd':
                     try (EntityManager em = emf.createEntityManager()) {
-                        EntityTransaction et = em.getTransaction();
                         List<Object[]> pedidos = em.createQuery(
                                 "SELECT p.id, p.cliente.nombre, p.fecha FROM Pedido p ORDER BY p.id",
                                 Object[].class).getResultList();
 
                         if (pedidos.isEmpty()) {
                             System.out.println("No hay ningun pedido");
+                            break;
                         }
-                        for(Object[] pde: pedidos){
-                            System.out.println(pde[0]+" - "+pde[1]+" - "+pde[2]);
+                        for (Object[] pde : pedidos) {
+                            System.out.println(pde[0] + " - " + pde[1] + " - " + pde[2]);
                         }
                         System.out.println("Dime el id del pedido que quieras ver los platos: ");
                         int id_ped = Integer.parseInt(sc.nextLine().trim());
 
-                        et.begin();
                         Pedido pedi = em.find(Pedido.class, id_ped);
+                        if (pedi == null) {
+                            System.out.println("No existe el pedido con id: " + id_ped);
+                            break;
+                        }
 
+                        List<Object[]> lineas = em.createQuery(
+                                "SELECT l.plato.nombre, l.cantidad, l.preciounitario " +
+                                        "FROM LineaPedido l WHERE l.pedido.id =: pedido_id ORDER_BY l.id",
+                                Object[].class)
+                                .setParameter("pedido_id", id_ped)
+                                .getResultList();
+
+                        for (Object[] lin : lineas) {
+                            System.out.println(lin[0] + " - " + lin[1] + " - " + lin[2] + "€/ud");
+                        }
                     } catch (Exception e) {
-                        // TODO: handle exception
+                        System.out.println(e.getMessage() + e.getCause());
                     }
                     break;
                 case 'e':
